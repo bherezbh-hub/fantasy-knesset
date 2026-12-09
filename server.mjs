@@ -92,6 +92,18 @@ const server = http.createServer(async (req, res) => {
         db.prepare('UPDATE league SET locked=? WHERE id=?').run(b.locked ? 1 : 0, L.id); bust(L.id); return json(res, 200, { ok: true });
       }
     }
+    if (p === '/api/admin/diag' && req.method === 'POST') {
+      const b = await body(req);
+      if (!ADMIN_KEY || b.key !== ADMIN_KEY) return json(res, 403, { error: 'מפתח שגוי' });
+      return json(res, 200, {
+        meta: db.prepare('SELECT * FROM meta').all(),
+        events: db.prepare('SELECT cat, count(*) n, round(sum(val),1) total FROM ev GROUP BY cat').all(),
+        unmapped: db.prepare('SELECT name FROM mk WHERE active=1 AND site_id IS NULL').all(),
+        committee_docs: db.prepare("SELECT substr(status,1,12) st, count(*) n FROM committee_doc GROUP BY st").all(),
+        committee_samples: db.prepare('SELECT status, sample FROM committee_doc ORDER BY rowid DESC LIMIT 4').all(),
+        leagues: db.prepare('SELECT id, name, start_day, locked FROM league').all(),
+      });
+    }
     if (p === '/api/admin/leagues' && req.method === 'POST') {
       const b = await body(req);
       if (!ADMIN_KEY || b.key !== ADMIN_KEY) return json(res, 403, { error: 'מפתח שגוי' });
@@ -122,6 +134,6 @@ if (process.env.SCHEDULER !== '0') {
     else if (!meta.get('last_nightly') && hm.endsWith('0')) run('nightly', J.jobNightly); // מילוי ראשון שנכשל: ניסיון חוזר כל 10 דקות
   }, 60e3);
   // בהפעלה ראשונה: ממלאים את המאגר מיד
-  if (!meta.get('last_nightly')) run('nightly', async () => { await J.jobNightly(); await J.jobPresence(); await J.jobCommittees(); });
-  else run('presence', J.jobPresence);
+  if (!meta.get('last_nightly')) { lastNightly = J.ilDay(); run('nightly', async () => { await J.jobNightly(); await J.jobPresence(); await J.jobCommittees(); }); }
+  else { if (J.ilDay(new Date(meta.get('last_nightly'))) === J.ilDay()) lastNightly = J.ilDay(); run('presence', J.jobPresence); }
 }
