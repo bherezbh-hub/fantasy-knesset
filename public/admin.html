@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פנטזי כנסת — ליגה חדשה</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2ece1,#0f1630);--panel:light-dark(#fffdf8,#16204a);--ink:light-dark(#121a3a,#eef1fb);--mute:light-dark(#5b6280,#9ea6c8);--line:light-dark(#ddd3c2,#2a376b);--blue:light-dark(#1b3a93,#7d9bff)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Assistant,"Segoe UI",Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:40px 16px}
+h1{font:900 40px/1.05 Heebo,Arial,sans-serif;margin:0 0 6px}
+p{color:var(--mute)}
+form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:700;font-size:14px}
+input{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
+button{font:inherit;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:12px;min-height:44px;cursor:pointer}
+#out{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:none}
+#out li{margin:6px 0;font-size:14px}code{overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<h1>ליגה חדשה</h1>
+<p>יוצר ליגה של 10 קבוצות ומחזיר קישור מנהל וקישור לכל קבוצה. נתוני הכנסת משותפים לכל הליגות.</p>
+<form id="f">
+  <label>מפתח מנהל מערכת<input id="key" type="password" required autocomplete="off"></label>
+  <label>שם הליגה<input id="name" required maxlength="60" value="ליגת החבר׳ה"></label>
+  <label>תחילת הטווח<input id="start" type="date" required value="2026-11-10"></label>
+  <label>סוף הטווח (ריק = עד סוף המושב)<input id="end" type="date"></label>
+  <button>ליצור ליגה</button>
+</form>
+<div id="out"></div>
+</main>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value;
+  const r=await fetch('/api/admin/leagues',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:v('key'),name:v('name'),start_day:v('start'),end_day:v('end')})});
+  const j=await r.json();const o=document.getElementById('out');o.style.display='block';
+  if(!r.ok){o.textContent=j.error||'שגיאה';return}
+  const b=location.origin+'/l/'+j.id;
+  o.innerHTML=`<b>${esc(j.name)}</b><ul><li>מנהל (לשמור אצלך): <code>${esc(b+'?t='+j.admin)}</code></li><li>צפייה: <code>${esc(b)}</code></li>${j.teams.map(t=>`<li>${esc(t.name)}: <code>${esc(b+'?t='+t.token)}</code></li>`).join('')}</ul>`;
+});
+}
+</script>
+</body></html>

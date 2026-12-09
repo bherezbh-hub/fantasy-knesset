@@ -1,0 +1,16 @@
+services:
+  fantasy-knesset:
+    build: .
+    container_name: fantasy-knesset
+    restart: unless-stopped
+    environment:
+      ADMIN_KEY: ${ADMIN_KEY:?set ADMIN_KEY in .env}
+      BASE_URL: ${BASE_URL:-http://localhost:8787}
+      KNESSET: "26"
+      KNESSET_START: "2026-11-10"
+    volumes:
+      - ./data:/data
+    ports:
+      - "127.0.0.1:8787:8787"     # רק מקומי; לחשוף דרך nginx/Caddy/Cloudflare Tunnel
+    mem_limit: 256m
+    cpus: 0.5

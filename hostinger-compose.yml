@@ -1,0 +1,39 @@
+# פריסה דרך Docker Manager של Hostinger (בלי build): הקוד נמשך מ-GitHub בכל הפעלה מחדש.
+services:
+  init:
+    image: alpine:3.20
+    command: ["sh", "-c", "rm -rf /app/* && wget -qO- https://codeload.github.com/bherezbh-hub/fantasy-knesset/tar.gz/refs/heads/main | tar xz --strip-components=1 -C /app && ls /app"]
+    volumes:
+      - app:/app
+  web:
+    image: node:24-alpine
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    working_dir: /app
+    command: ["sh", "-c", "apk add --no-cache antiword unzip tzdata >/dev/null 2>&1; exec node server.mjs"]
+    environment:
+      TZ: Asia/Jerusalem
+      NODE_OPTIONS: --no-warnings
+      DATA_DIR: /data
+      PORT: "8787"
+      ADMIN_KEY: ${ADMIN_KEY}
+      BASE_URL: https://fantasy.srv1989735.hstgr.cloud
+      KNESSET: "26"
+      KNESSET_START: "2026-11-10"
+    volumes:
+      - app:/app:ro
+      - ./data:/data
+    mem_limit: 256m
+    cpus: 0.5
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.fantasy.rule=Host(`fantasy.srv1989735.hstgr.cloud`)
+      - traefik.http.routers.fantasy.entrypoints=websecure
+      - traefik.http.routers.fantasy.tls.certresolver=letsencrypt
+      - traefik.http.services.fantasy.loadbalancer.server.port=8787
+volumes:
+  app: {}
