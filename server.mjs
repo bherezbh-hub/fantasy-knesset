@@ -34,7 +34,7 @@ function printLinks(L) {
 
 // ---------- HTTP ----------
 const json = (res, code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(obj)); };
-const body = req => new Promise((ok, bad) => { let s = ''; req.on('data', c => { s += c; if (s.length > 1e5) req.destroy(); }); req.on('end', () => { try { ok(s ? JSON.parse(s) : {}); } catch (e) { bad(e); } }); });
+const body = req => new Promise((ok, bad) => { let s = ''; req.on('data', c => { s += c; if (s.length > 2e6) req.destroy(); }); req.on('end', () => { try { ok(s ? JSON.parse(s) : {}); } catch (e) { bad(e); } }); });
 const getLeague = id => db.prepare('SELECT * FROM league WHERE id=?').get(id);
 const clean = (s, n = 40) => String(s ?? '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, n);
 
@@ -46,6 +46,11 @@ const bust = id => { for (const k of cache.keys()) if (k.includes(id)) cache.del
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
   const p = u.pathname;
+  if (p === '/api/admin/presence-import') { // ייבוא שעות עבר מהדפדפן (כש-zmanknesset חוסם את השרת)
+    res.setHeader('Access-Control-Allow-Origin', 'https://zmanknesset.co.il');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
+  }
   try {
     if (req.method === 'GET' && (p === '/' || p === '/admin' || /^\/l\/[\w-]+$/.test(p))) {
       const f = p.startsWith('/l/') ? 'index.html' : 'admin.html';
@@ -103,6 +108,11 @@ const server = http.createServer(async (req, res) => {
         committee_samples: db.prepare('SELECT status, sample FROM committee_doc ORDER BY rowid DESC LIMIT 4').all(),
         leagues: db.prepare('SELECT id, name, start_day, locked FROM league').all(),
       });
+    }
+    if (p === '/api/admin/presence-import' && req.method === 'POST') {
+      const b = await body(req);
+      if (!ADMIN_KEY || b.key !== ADMIN_KEY) return json(res, 403, { error: 'מפתח שגוי' });
+      return json(res, 200, J.importPresence(b.rows || []));
     }
     if (p === '/api/admin/run' && req.method === 'POST') {
       const b = await body(req);
