@@ -19,6 +19,8 @@ services:
       DATA_DIR: /data
       PORT: "8787"
       ADMIN_KEY: ${ADMIN_KEY}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      SUPERADMIN_EMAILS: ${SUPERADMIN_EMAILS:-}
       BASE_URL: https://fantasy.srv1989735.hstgr.cloud
       KNESSET: "26"
       KNESSET_START: "2026-11-10"

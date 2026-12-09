@@ -4,210 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>קואליציית 61</title>
+<meta name="description" content="קואליציית 61 — פנטזי פוליטיקה ישראלית. בונים קבוצה של חברי כנסת ומתחרים לפי נתוני הכנסת האמיתיים.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f2ece1,#0f1630);--panel:light-dark(#fffdf8,#16204a);--ink:light-dark(#121a3a,#eef1fb);--mute:light-dark(#5b6280,#9ea6c8);--line:light-dark(#ddd3c2,#2a376b);--blue:light-dark(#1b3a93,#7d9bff);--green:light-dark(#11804a,#3ad08a);--off:light-dark(#cfc6b6,#33406f);--warn:#b4561b}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Heebo,Arial,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h2{font-size:clamp(26px,3.4vw,36px)}
-.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-button,select,input{font:inherit;font-size:16px;color:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.top{background:var(--blue);color:#fff}
-.top .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
-.top h1{font-size:clamp(34px,5vw,52px);font-weight:900}
-.top p{margin:6px 0 0;opacity:.85}
-.meta{display:flex;gap:20px;flex-wrap:wrap}
-.meta div{font-size:13px;opacity:.85}
-.meta b{display:block;font:800 24px Heebo,Arial,sans-serif;opacity:1}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
-nav button{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer}
-nav button[aria-selected=true]{background:#fff;color:#1b3a93;border-color:#fff;font-weight:700}
-.view{display:none}.view.on{display:block}
-.note{font-size:14px;color:var(--mute);margin:8px 0 18px}
-.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--green);color:#fff;vertical-align:middle}
-.chip.w{background:var(--warn)}
-.board{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,22px)}
-.row{display:grid;grid-template-columns:2.2em minmax(0,11em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.row.me{background:color-mix(in srgb,var(--green) 10%,transparent)}
-.rk{font:900 22px Heebo,Arial,sans-serif;color:var(--blue);text-align:center}
-.tn{font-weight:700;line-height:1.2}.tn small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--off) 40%,transparent)}
-.bar span{height:100%;border-inline-start:1px solid var(--panel)}
-.pts{font:800 22px Heebo,Arial,sans-serif;text-align:end}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:14px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
-.legend .off{color:var(--mute)}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start}
-th{font-weight:700;color:var(--mute);font-size:13px}
-td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
-th button{all:unset;cursor:pointer}
-.wait{color:var(--mute);background:color-mix(in srgb,var(--off) 22%,transparent)}
-th.wait small{font-weight:400}
-.mt{margin-top:18px}
-@media(max-width:600px){.row{grid-template-columns:1.6em minmax(0,1fr) 2.8em}.row .bar{grid-column:1/-1;order:5}}
-.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-.card h3{font-size:22px;display:flex;justify-content:space-between;gap:8px}
-.card input{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);margin:6px 0}
-.card ol{margin:10px 0 0;padding-inline-start:1.4em;font-size:15px}
-.card li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--line);padding:3px 0}
-.card li small{color:var(--mute)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:center}
-.tools input,.tools select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel);min-height:44px}
-.tools input{flex:1 1 220px}
-.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:700}
-.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
-td select{border:1px solid var(--line);border-radius:6px;padding:4px;background:var(--bg);font-size:14px;max-width:9em}
-td .fac{color:var(--mute);font-size:13px;display:block;line-height:1.2}
-tr.taken td{opacity:.6}
-.hot{background:color-mix(in srgb,var(--green) 16%,transparent);font-weight:700}
-.links li{margin:4px 0;font-size:14px}.links code{overflow-wrap:anywhere;background:var(--bg);padding:2px 6px;border-radius:6px}
-#toast{position:fixed;bottom:16px;inset-inline:16px;max-width:420px;margin:auto;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;text-align:center}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
 </head>
 <body>
-<header class="band top">
-  <div class="wrap">
-    <div><h1 id="lname">קואליציית 61</h1><p id="sub">טוען…</p></div>
-    <div class="meta">
-      <div><b class="num" id="mRole">–</b>הגישה שלך</div>
-      <div><b class="num" id="mUpd">–</b>עדכון אחרון</div>
-    </div>
+<header class="top">
+  <div class="bar">
+    <a href="#/" class="brand"><span class="seal">61</span><span>קואליציית 61</span></a>
+    <div id="who"></div>
   </div>
-  <div class="wrap"><nav role="tablist">
-    <button role="tab" data-v="table" aria-selected="true">טבלת הליגה</button>
-    <button role="tab" data-v="teams" aria-selected="false">קבוצות</button>
-    <button role="tab" data-v="pool" aria-selected="false">ח״כים ודראפט</button>
-    <button role="tab" data-v="manage" aria-selected="false" id="tabManage" hidden>ניהול</button>
-  </nav></div>
+  <nav id="lnav" hidden></nav>
 </header>
-<main class="band"><div class="wrap">
-<section class="view on" id="v-table">
-  <h2 id="leadTitle">טבלת הליגה</h2>
-  <p class="note" id="leadNote"></p>
-  <div class="board" id="board"></div>
-  <div class="legend" id="legend"></div>
-  <div class="board scroll mt"><table id="catTable"></table></div>
-</section>
-<section class="view" id="v-teams">
-  <h2>קבוצות</h2><p class="note" id="teamsNote"></p>
-  <div class="teams" id="teams"></div>
-</section>
-<section class="view" id="v-pool">
-  <h2>ח״כים</h2><p class="note" id="poolNote"></p>
-  <div class="tools">
-    <input id="q" type="search" placeholder="חיפוש שם או סיעה">
-    <select id="fFac" aria-label="סיעה"><option value="">כל הסיעות</option></select>
-    <select id="fAvail" aria-label="זמינות"><option value="">כולם</option><option value="free">פנויים</option><option value="taken">נבחרו</option></select>
-  </div>
-  <div class="board scroll"><table id="pool"></table></div>
-</section>
-<section class="view" id="v-manage">
-  <h2>ניהול הליגה</h2>
-  <p class="note">שלחו לכל בעל קבוצה את הקישור שלו. עם הקישור הוא יכול לבחור ח״כים פנויים לקבוצה שלו ולשנות את שמה.</p>
-  <div class="board"><p id="lockState"></p><button class="btn" id="lockBtn"></button>
-  <p class="note">בזמן דראפט כל שיוך נחשב מתחילת הטווח. אחרי נעילה, טרייד או החלפה נספרים מיום השינוי.</p></div>
-  <div class="board mt"><h3>קישורים</h3><ul class="links" id="links"></ul></div>
-</section>
-</div></main>
+<main id="app"><p class="loading">טוען…</p></main>
 <div id="toast" role="status"></div>
-<script>
-{
-const COL={hours:'#1b3a93',votes:'#2f5fd0',committees:'#5b86e8',billsPrimary:'#11804a',billsJoined:'#3aa76d',prelim:'#d08a12',third:'#b4561b',queries:'#8a5cc7',motions:'#c24d8c'};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>(+n||0).toLocaleString('he-IL',{maximumFractionDigits:1});
-const f1=n=>Number.isInteger(n)?n:(+n).toFixed(1);
-const short=f=>(f||'').replace(/ בהנהגת.*| בראשות.*| עם איזנקוט.*| - רע"מ/,'').replace('התאחדות הספרדים העולמית שומרי תורה','ש״ס').replace('הרשימה הערבית המאוחדת','רע״מ');
-const leagueId=location.pathname.split('/')[2];
-let token=new URLSearchParams(location.search).get('t');
-try{ if(token) localStorage.setItem('fk:'+leagueId,token); else token=localStorage.getItem('fk:'+leagueId) }catch(e){}
-let D=null, byId={}, sortK='votes', sortDir=-1;
-const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600)};
-
-async function load(){
-  const r=await fetch(`/api/l/${leagueId}${token?'?t='+encodeURIComponent(token):''}`);
-  if(!r.ok){$('sub').textContent='הליגה לא נמצאה';return}
-  D=await r.json(); byId=Object.fromEntries(D.mks.map(m=>[m.id,m])); render();
-}
-async function post(action,payload){
-  const r=await fetch(`/api/l/${leagueId}/${action}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,t:token})});
-  const j=await r.json().catch(()=>({}));if(!r.ok){toast(j.error||'שגיאה');return false} await load(); return true;
-}
-const stat=(id,c)=>D.stats[id]?.[c]||0;
-const live=c=>D.live.includes(c);
-const teamOf=id=>D.teams.find(t=>t.mks.includes(id));
-const canPick=(m)=>D.me.role==='admin'||(D.me.role==='owner'&&(!teamOf(m.id)||teamOf(m.id).id===D.me.teamId));
-
-function render(){
-  const L=D.league;
-  document.title=L.name+' — קואליציית 61';
-  $('lname').textContent=L.name;
-  $('sub').textContent=`רוטו, ${new Date(L.start_day).toLocaleDateString('he-IL')}–${L.end_day?new Date(L.end_day).toLocaleDateString('he-IL'):'סוף המושב'} · ${L.locked?'עונה רצה':'דראפט פתוח'}`;
-  $('mRole').textContent={admin:'מנהל',owner:'בעל קבוצה',viewer:'צופה'}[D.me.role];
-  $('mUpd').textContent=D.updated.nightly?new Date(D.updated.nightly).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
-  $('tabManage').hidden=D.me.role!=='admin';
-  renderTable();renderTeams();renderPool();if(D.me.role==='admin')renderManage();
-}
-function renderTable(){
-  const T=D.teams, act=D.cats.filter(([c])=>live(c)), max=act.length*T.length;
-  const any=T.some(t=>t.mks.length);
-  $('leadTitle').textContent=any&&T[0].total?`${T[0].name} מובילה עם ${f1(T[0].total)} נקודות`:'עוד אין נקודות';
-  $('leadNote').textContent=`${act.length} קטגוריות עם נתונים, מקסימום ${max} נקודות. קטגוריה בלי נתונים בטווח הליגה לא נספרת עד שיגיעו נתונים.`;
-  $('board').innerHTML=T.map((t,k)=>`<div class="row${t.id===D.me.teamId?' me':''}"><div class="rk">${k+1}</div><div class="tn">${esc(t.name)}<small>${t.mks.length}/12${t.owner?' · '+esc(t.owner):''}</small></div><div class="bar" role="img" aria-label="${esc(t.name)} ${f1(t.total)}">${act.map(([c,n])=>`<span title="${n}: ${f1(t.points[c]||0)}" style="width:${(t.points[c]||0)/max*100}%;background:${COL[c]}"></span>`).join('')}</div><div class="pts num">${f1(t.total)}</div></div>`).join('');
-  $('legend').innerHTML=D.cats.map(([c,n])=>`<span class="${live(c)?'':'off'}"><i style="background:${live(c)?COL[c]:'var(--off)'}"></i>${n}${live(c)?'':' (ממתין)'}</span>`).join('');
-  $('catTable').innerHTML=`<thead><tr><th>קבוצה</th>${D.cats.map(([c,n])=>`<th class="n${live(c)?'':' wait'}">${n}${live(c)?'':'<br><small>ממתין</small>'}</th>`).join('')}<th class="n">סה״כ</th></tr></thead><tbody>${T.map(t=>`<tr><td>${esc(t.name)}</td>${D.cats.map(([c])=>live(c)?`<td class="n">${fmt(t.totals[c])} <small style="color:var(--mute)">(${f1(t.points[c]||0)})</small></td>`:'<td class="n wait">—</td>').join('')}<td class="n"><b>${f1(t.total)}</b></td></tr>`).join('')}</tbody>`;
-}
-function renderTeams(){
-  $('teamsNote').textContent=D.me.role==='viewer'?'קישור צפייה בלבד.':'אפשר לשנות שם קבוצה ובעלים בקבוצה שלך.';
-  const slots=[...D.teams].sort((a,b)=>a.slot-b.slot);
-  $('teams').innerHTML=slots.map(t=>{const mine=D.me.role==='admin'||t.id===D.me.teamId;const ms=t.mks.map(id=>byId[id]).filter(Boolean);
-    return `<div class="card"><h3><span>${esc(t.name)}</span><span class="num" style="color:var(--mute);font-size:16px">${ms.length}/12</span></h3>
-    ${mine?`<input data-team="${t.id}" data-f="name" value="${esc(t.name)}" aria-label="שם קבוצה"><input data-team="${t.id}" data-f="owner" value="${esc(t.owner)}" placeholder="בעלים" aria-label="בעלים">`:(t.owner?`<div style="color:var(--mute)">${esc(t.owner)}</div>`:'')}
-    ${ms.length?`<ol>${ms.map(m=>`<li><span>${esc(m.name)} <small>${esc(short(m.faction))}${m.role?' · '+esc(m.role):''}${m.active?'':' · לא מכהן'}</small></span><span class="num">${fmt(stat(m.id,'votes'))}</span></li>`).join('')}</ol>`:'<p style="color:var(--mute)">עוד לא נבחרו ח״כים.</p>'}</div>`}).join('');
-}
-function renderPool(){
-  const q=$('q').value.trim(),fa=$('fFac').value,av=$('fAvail').value;
-  if($('fFac').options.length<2)$('fFac').innerHTML+=[...new Set(D.mks.filter(m=>m.active).map(m=>m.faction))].sort().map(f=>`<option value="${esc(f)}">${esc(short(f))}</option>`).join('');
-  let rows=D.mks.filter(m=>(m.active||teamOf(m.id))&&(!q||m.name.includes(q)||(m.faction||'').includes(q))&&(!fa||m.faction===fa)&&(!av||(av==='free')===!teamOf(m.id)));
-  rows.sort((a,b)=>sortK==='name'?a.name.localeCompare(b.name,'he')*sortDir:(stat(a.id,sortK)-stat(b.id,sortK))*sortDir||a.name.localeCompare(b.name,'he'));
-  const top=Object.fromEntries(D.cats.map(([c])=>[c,Math.max(0,...D.mks.map(m=>stat(m.id,c)))]));
-  const free=D.mks.filter(m=>m.active&&!teamOf(m.id)).length;
-  $('poolNote').textContent=`${free} ח״כים פנויים. הנתונים לפי טווח הליגה. מיון בלחיצה על כותרת.`;
-  const slots=[...D.teams].sort((a,b)=>a.slot-b.slot);
-  const sel=m=>{const t=teamOf(m.id);
-    if(!canPick(m))return t?esc(t.name):'—';
-    const opts=D.me.role==='admin'?slots:slots.filter(s=>s.id===D.me.teamId);
-    return `<select data-mk="${m.id}" aria-label="שיוך ${esc(m.name)}"><option value="">— פנוי —</option>${opts.map(s=>`<option value="${s.id}"${t&&t.id===s.id?' selected':''}${s.mks.length>=12&&!(t&&t.id===s.id)?' disabled':''}>${esc(s.name)}</option>`).join('')}</select>`};
-  $('pool').innerHTML=`<thead><tr><th><button data-s="name">ח״כ</button></th>${D.cats.map(([c,n])=>live(c)?`<th class="n"><button data-s="${c}">${n}${sortK===c?(sortDir<0?' ▼':' ▲'):''}</button></th>`:`<th class="n wait">${n}<br><small>ממתין</small></th>`).join('')}<th>קבוצה</th></tr></thead><tbody>${rows.map(m=>`<tr class="${teamOf(m.id)?'taken':''}"><td><b>${esc(m.name)}</b><span class="fac">${esc(short(m.faction))}${m.role?' · '+esc(m.role):''}</span></td>${D.cats.map(([c])=>live(c)?`<td class="n${stat(m.id,c)&&stat(m.id,c)===top[c]?' hot':''}">${fmt(stat(m.id,c))}</td>`:'<td class="n wait">—</td>').join('')}<td>${sel(m)}</td></tr>`).join('')}</tbody>`;
-}
-function renderManage(){
-  $('lockState').textContent=D.league.locked?'הליגה נעולה: העונה רצה.':'דראפט פתוח: שיוכים נספרים מתחילת הטווח.';
-  $('lockBtn').textContent=D.league.locked?'לפתוח דראפט מחדש':'לנעול ולהתחיל עונה';
-  const base=location.origin+'/l/'+leagueId;
-  $('links').innerHTML=`<li>צפייה לכולם: <code>${esc(base)}</code></li>`+(D.links||[]).map(t=>`<li>${esc(t.name)}: <code>${esc(base+'?t='+t.token)}</code></li>`).join('');
-}
-
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
-  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
-}));
-$('q').addEventListener('input',renderPool);$('fFac').addEventListener('change',renderPool);$('fAvail').addEventListener('change',renderPool);
-$('pool').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const k=b.dataset.s;if(sortK===k)sortDir*=-1;else{sortK=k;sortDir=k==='name'?1:-1}renderPool()});
-$('pool').addEventListener('change',e=>{const s=e.target.closest('select[data-mk]');if(!s)return;post('assign',{mkId:+s.dataset.mk,teamId:s.value?+s.value:null})});
-$('teams').addEventListener('change',e=>{const i=e.target.closest('input[data-team]');if(!i)return;post('team',{teamId:+i.dataset.team,[i.dataset.f]:i.value})});
-$('lockBtn').addEventListener('click',()=>post('lock',{locked:!D.league.locked}));
-load();setInterval(load,5*60e3);
-}
-</script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="/app.js"></script>
 </body>
 </html>
