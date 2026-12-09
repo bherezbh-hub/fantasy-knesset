@@ -84,6 +84,7 @@ on('GET', '/api/admin/users', ({ u }) => { sup(u); return G.admin.users(); });
 on('POST', '/api/admin/users/:uid', ({ u, p, b }) => { sup(u); if (Number(p.uid) === u.id && (b.blocked || b.is_super === false)) throw err('אי אפשר לחסום או להוריד הרשאה לעצמך'); G.admin.setUser(Number(p.uid), b); });
 on('GET', '/api/admin/leagues', ({ u }) => { sup(u); return G.admin.leagues(); });
 on('POST', '/api/admin/leagues/:id', ({ u, p, b }) => { sup(u); if (b.action === 'delete') G.admin.deleteLeague(p.id); else if (b.status) G.admin.setLeagueStatus(p.id, b.status); });
+on('POST', '/api/admin/demo', ({ u }) => { sup(u); return { id: G.demoLeague(u) }; });
 on('POST', '/api/admin/run', ({ u, b }) => { if (!(u?.is_super || keyOk(b))) throw err('אין הרשאה', 403); return runJob(b.job, b); });
 on('POST', '/api/admin/diag', ({ u, b }) => { if (!(u?.is_super || keyOk(b))) throw err('אין הרשאה', 403); return dataStatus(); });
 on('POST', '/api/admin/presence-import', ({ b }) => { if (!keyOk(b)) throw err('מפתח שגוי', 403); return J.importPresence(b.rows || []); });

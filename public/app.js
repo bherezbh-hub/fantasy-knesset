@@ -70,7 +70,7 @@ async function home() {
     <div id="gbtn" style="margin-top:14px"></div>
   </div><div class="board" aria-hidden="true">${board}</div></section>
   <div id="mine" style="margin-top:18px"></div>`;
-  if (!ME) return googleButton($('#gbtn'));
+  if (!ME) { googleButton($('#gbtn')); $('#mine').innerHTML = '<p class="small muted" style="text-align:center"><a href="#/login-key">כניסת מנהל מערכת</a></p>'; return; }
   $('#gbtn').innerHTML = `<button class="btn" style="background:#fff;color:var(--blue)" id="newBtn">+ ליגה חדשה</button>`;
   $('#mine').innerHTML = `
   <div class="grid g2">
@@ -406,7 +406,9 @@ async function admin(tab) {
       <div class="tile"><span class="small muted">משתמשים</span><b>${O.users}</b></div><div class="tile"><span class="small muted">פעילים השבוע</span><b>${O.active_week}</b></div>
       <div class="tile"><span class="small muted">ליגות</span><b>${O.leagues.reduce((a, l) => a + l.n, 0)}</b></div><div class="tile"><span class="small muted">בדראפט</span><b>${st.drafting || 0}</b></div>
       <div class="tile"><span class="small muted">בעונה</span><b>${st.season || 0}</b></div><div class="tile"><span class="small muted">קבוצות</span><b>${O.teams}</b></div><div class="tile"><span class="small muted">טריידים</span><b>${O.trades}</b></div></div>
+      <div class="row"><button class="btn" id="demo">יצירת ליגת הדגמה (10 בוטים, דראפט אוטומטי)</button></div>
       <p class="small muted">עדכון נתונים אחרון: ${dt(O.data.meta.find(m => m.k === 'last_nightly')?.v)} · נוכחות: ${dt(O.data.meta.find(m => m.k === 'last_presence')?.v)}</p></div>`;
+    $('#demo').addEventListener('click', async e => { e.target.disabled = true; const r = await act('/admin/demo', {}, 'ליגת הדגמה נוצרה'); location.hash = `#/l/${r.id}`; });
   }
 }
 async function keyLogin() {
