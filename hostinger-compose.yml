@@ -21,7 +21,7 @@ services:
       ADMIN_KEY: ${ADMIN_KEY}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       SUPERADMIN_EMAILS: ${SUPERADMIN_EMAILS:-}
-      BASE_URL: https://fantasy.srv1989735.hstgr.cloud
+      BASE_URL: https://coalition61.srv1989735.hstgr.cloud
       KNESSET: "26"
       KNESSET_START: "2026-11-10"
     volumes:
@@ -33,7 +33,7 @@ services:
       - no-new-privileges:true
     labels:
       - traefik.enable=true
-      - traefik.http.routers.fantasy.rule=Host(`fantasy.srv1989735.hstgr.cloud`)
+      - traefik.http.routers.fantasy.rule=Host(`coalition61.srv1989735.hstgr.cloud`) || Host(`fantasy.srv1989735.hstgr.cloud`)
       - traefik.http.routers.fantasy.entrypoints=websecure
       - traefik.http.routers.fantasy.tls.certresolver=letsencrypt
       - traefik.http.services.fantasy.loadbalancer.server.port=8787
