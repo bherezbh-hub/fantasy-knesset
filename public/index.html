@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>פנטזי כנסת</title>
+<title>קואליציית 61</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -77,7 +77,7 @@ tr.taken td{opacity:.6}
 <body>
 <header class="band top">
   <div class="wrap">
-    <div><h1 id="lname">פנטזי כנסת</h1><p id="sub">טוען…</p></div>
+    <div><h1 id="lname">קואליציית 61</h1><p id="sub">טוען…</p></div>
     <div class="meta">
       <div><b class="num" id="mRole">–</b>הגישה שלך</div>
       <div><b class="num" id="mUpd">–</b>עדכון אחרון</div>
@@ -150,7 +150,7 @@ const canPick=(m)=>D.me.role==='admin'||(D.me.role==='owner'&&(!teamOf(m.id)||te
 
 function render(){
   const L=D.league;
-  document.title=L.name+' — פנטזי כנסת';
+  document.title=L.name+' — קואליציית 61';
   $('lname').textContent=L.name;
   $('sub').textContent=`רוטו, ${new Date(L.start_day).toLocaleDateString('he-IL')}–${L.end_day?new Date(L.end_day).toLocaleDateString('he-IL'):'סוף המושב'} · ${L.locked?'עונה רצה':'דראפט פתוח'}`;
   $('mRole').textContent={admin:'מנהל',owner:'בעל קבוצה',viewer:'צופה'}[D.me.role];

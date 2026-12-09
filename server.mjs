@@ -1,4 +1,4 @@
-// פנטזי כנסת — שרת + jobs. Node 22.5+ , בלי תלויות.
+// קואליציית 61 — שרת + jobs. Node 22.5+ , בלי תלויות.
 //   node server.mjs                 → שרת ווב (PORT, ברירת מחדל 8787)
 //   node server.mjs job nightly     → ח"כים + הצבעות + הצעות חוק + שאילתות/הצעות לסדר (פעם בלילה)
 //   node server.mjs job presence    → דגימת נוכחות במשכן (כל 5 דקות)
@@ -107,7 +107,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/admin/run' && req.method === 'POST') {
       const b = await body(req);
       if (!ADMIN_KEY || b.key !== ADMIN_KEY) return json(res, 403, { error: 'מפתח שגוי' });
-      const fn = { nightly: J.jobNightly, presence: J.jobPresence, committees: J.jobCommittees, 'committees-reset': () => J.jobCommittees({ reset: true }) }[b.job];
+      const fn = { nightly: J.jobNightly, presence: J.jobPresence, committees: J.jobCommittees, 'committees-reset': () => J.jobCommittees({ reset: true }), 'zman-backfill': () => J.jobZmanBackfill({ from: b.from, to: b.to }) }[b.job];
       if (!fn) return json(res, 400, { error: 'job?' });
       fn().then(() => cache.clear(), e => console.error('job', b.job, 'failed:', e.message));
       return json(res, 202, { started: b.job });
