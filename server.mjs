@@ -104,6 +104,14 @@ const server = http.createServer(async (req, res) => {
         leagues: db.prepare('SELECT id, name, start_day, locked FROM league').all(),
       });
     }
+    if (p === '/api/admin/run' && req.method === 'POST') {
+      const b = await body(req);
+      if (!ADMIN_KEY || b.key !== ADMIN_KEY) return json(res, 403, { error: 'מפתח שגוי' });
+      const fn = { nightly: J.jobNightly, presence: J.jobPresence, committees: J.jobCommittees }[b.job];
+      if (!fn) return json(res, 400, { error: 'job?' });
+      fn().then(() => cache.clear(), e => console.error('job', b.job, 'failed:', e.message));
+      return json(res, 202, { started: b.job });
+    }
     if (p === '/api/admin/leagues' && req.method === 'POST') {
       const b = await body(req);
       if (!ADMIN_KEY || b.key !== ADMIN_KEY) return json(res, 403, { error: 'מפתח שגוי' });
